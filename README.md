@@ -23,12 +23,11 @@ Then open http://localhost:8000/.
 
 - `index.html` — organization landing page
 - `404.html` — GitHub Pages custom 404
-- `assets/styles.css`, `assets/app.js`, `assets/avatar.svg` — styles, optional
-  install-command copy button, and self-hosted brand mark
+- `assets/styles.css`, `assets/app.js` — styles and optional install-command copy button
 - `LICENSE` — Apache License 2.0
 
 All content is licensed under Apache-2.0; see [LICENSE](./LICENSE).
 
 ## Brand assets
 
-The dark/light brand avatars are served from [argon-cdn](https://github.com/argon-oss/argon-cdn) via jsDelivr (`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png`, `...-light.png`), so every Argon OSS site uses one source of truth.
+The dark/light brand avatars are served from [argon-cdn](https://github.com/argon-oss/argon-cdn) via jsDelivr (`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png`, `...-light.png`), so every Argon OSS site uses one source of truth. To update the avatars, publish a new tag in `argon-cdn` (for example `v2`) and replace `@v1` with that tag in the HTML files.
