@@ -30,4 +30,4 @@ All content is licensed under Apache-2.0; see [LICENSE](./LICENSE).
 
 ## Brand assets
 
-The dark/light brand avatars are served from [argon-cdn](https://github.com/argon-oss/argon-cdn) via jsDelivr (`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png`, `...-light.png`), so every Argon OSS site uses one source of truth. To update the avatars, publish a new tag in `argon-cdn` (for example `v2`) and replace `@v1` with that tag in the HTML files.
+The brand avatar is served from [argon-cdn](https://github.com/argon-oss/argon-cdn) via jsDelivr (`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png`); the site is dark-only, so it always uses the dark variant. Both variants are kept in argon-cdn (`avatar-dark.png`, `avatar-light.png`) for surfaces with a light theme; bump the pinned tag (`v1` → `v2`) when the asset changes. To update the avatars, publish a new tag in `argon-cdn` (for example `v2`) and replace `@v1` with that tag in the HTML files.

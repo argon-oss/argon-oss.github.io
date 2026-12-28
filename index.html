@@ -7,7 +7,6 @@
   <meta name="description" content="Argon OSS builds the terminal stack bottom-up, from the engine to the input and output. Home of glyph, a terminal UI engine for React on one runtime.">
   <meta name="theme-color" content="#0e1116">
   <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png">
-  <link rel="icon" type="image/png" media="(prefers-color-scheme: light)" href="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-light.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Argon OSS">
   <meta property="og:title" content="Argon OSS — Open-source tools for terminal interfaces">
@@ -27,10 +26,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./" aria-label="Argon OSS home">
-        <picture>
-          <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-light.png">
-          <img class="brand-mark" src="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png" alt="" width="40" height="40">
-        </picture>
+        <img class="brand-mark" src="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png" alt="" width="40" height="40">
         <span class="brand-name">Argon OSS</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -61,11 +57,11 @@
             <button class="copy-btn" type="button" data-copy="npm install @argon-oss/glyph" aria-label="Copy install command">Copy</button>
           </div>
           <pre class="terminal-preview" aria-label="Example frame output"><span class="c-dim">$</span> glyph --status
-<span class="c-ink">┌─ glyph ───────────────────────┐</span>
+<span class="c-ink">╭─ glyph ────────────────────────╮</span>
 <span class="c-ink">│</span>  runtime   react + reconciler  <span class="c-ink">│</span>
 <span class="c-ink">│</span>  surface   interned cell grid  <span class="c-ink">│</span>
 <span class="c-ink">│</span>  patch     diff → ANSI frame   <span class="c-ink">│</span>
-<span class="c-ink">└───────────────────────────────┘</span>
+<span class="c-ink">╰────────────────────────────────╯</span>
 <span class="c-ok">✓</span> one runtime, zero extra deps</pre>
         </div>
       </div>
