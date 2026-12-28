@@ -28,3 +28,7 @@ Then open http://localhost:8000/.
 - `LICENSE` — Apache License 2.0
 
 All content is licensed under Apache-2.0; see [LICENSE](./LICENSE).
+
+## Brand assets
+
+The dark/light brand avatars are served from [argon-cdn](https://github.com/argon-oss/argon-cdn) via jsDelivr (`https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v1/avatar/avatar-dark.png`, `...-light.png`), so every Argon OSS site uses one source of truth.
