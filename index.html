@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argon OSS — Open-source tools for terminal interfaces</title>
+  <meta name="description" content="Argon OSS builds the terminal stack bottom-up, from the engine to the input and output. Home of glyph, a terminal UI engine for React on one runtime.">
+  <meta name="theme-color" content="#0e1116">
+  <link rel="icon" type="image/svg+xml" href="./assets/avatar.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Argon OSS">
+  <meta property="og:title" content="Argon OSS — Open-source tools for terminal interfaces">
+  <meta property="og:description" content="Open-source tools for terminal interfaces. We build the terminal stack bottom-up — the engine, the input, the output. Home of glyph.">
+  <meta property="og:url" content="https://argon-oss.github.io/">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/374595268?s=460&v=4">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Argon OSS — Open-source tools for terminal interfaces">
+  <meta name="twitter:description" content="Open-source tools for terminal interfaces. Home of glyph, a terminal UI engine for React on one runtime.">
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/374595268?s=460&v=4">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Argon OSS home">
+        <img class="brand-mark" src="./assets/avatar.svg" alt="" width="40" height="40">
+        <span class="brand-name">Argon OSS</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#glyph">glyph</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/argon-oss">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>github.com/argon-oss · npm scope @argon-oss</p>
+          <h1 id="hero-title">Open-source tools for terminal interfaces.</h1>
+          <p class="lede">We build the terminal stack bottom-up — the engine, the input, the output — so tools like glyph and the agent CLIs built on it are owned end to end.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#glyph">Explore glyph</a>
+            <a class="btn btn-secondary" href="https://github.com/argon-oss">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Install command and frame example">
+          <div class="terminal-bar"><span class="win-dot" aria-hidden="true"></span><span class="win-dot" aria-hidden="true"></span><span class="win-dot" aria-hidden="true"></span><span class="terminal-title">argon — terminal</span></div>
+          <div class="install-row">
+            <code id="install-cmd">npm install @argon-oss/glyph</code>
+            <button class="copy-btn" type="button" data-copy="npm install @argon-oss/glyph" aria-label="Copy install command">Copy</button>
+          </div>
+          <pre class="terminal-preview" aria-label="Example frame output"><span class="c-dim">$</span> glyph --status
+<span class="c-ink">┌─ glyph ───────────────────────┐</span>
+<span class="c-ink">│</span>  runtime   react + reconciler  <span class="c-ink">│</span>
+<span class="c-ink">│</span>  surface   interned cell grid  <span class="c-ink">│</span>
+<span class="c-ink">│</span>  patch     diff → ANSI frame   <span class="c-ink">│</span>
+<span class="c-ink">└───────────────────────────────┘</span>
+<span class="c-ok">✓</span> one runtime, zero extra deps</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">01 / Projects</p>
+          <h2 id="projects-title">Projects</h2>
+          <p class="section-intro">glyph is the first project in the organization. Everything we build next lives under the same org and shares the same low-level stack.</p>
+        </div>
+        <div class="grid cards">
+          <article class="card card-featured">
+            <div class="card-top">
+              <h3>glyph</h3>
+              <span class="badge">In development</span>
+            </div>
+            <p class="card-lead">A terminal UI engine for React with a single runtime.</p>
+            <p class="card-body">glyph owns the whole terminal loop: ANSI/VT parsing, grapheme-aware text measurement and wrapping, flex layout, a DOM-like tree, an interned cell-grid screen, patch diffing, frame serialization and input parsing.</p>
+            <ul class="feature-list">
+              <li><strong>One runtime</strong> — only <code>react</code> + <code>react-reconciler</code> (and transitive <code>scheduler</code>); zero other runtime dependencies.</li>
+              <li><strong>Semantic terminal model</strong> — the parser emits actions, not regex-stripped strings.</li>
+              <li><strong>Grid, not strings</strong> — interned cell grid; diffs are patches.</li>
+              <li><strong>No host coupling</strong> — no app-internal imports, no process-global state.</li>
+              <li><strong>Measured text engine</strong> — grapheme clusters, emoji/ZWJ/flags, EAW widths, Unicode 18 tables.</li>
+              <li><strong>Own flex layout</strong> — CSS-like layout computed directly for terminal cells.</li>
+              <li><strong>React 19 integration</strong> — Suspense and transitions with synchronous admission, error callbacks.</li>
+              <li><strong>Apache-2.0</strong> — permissive, with an explicit patent grant.</li>
+            </ul>
+            <div class="card-links">
+              <a href="https://github.com/argon-oss/glyph">Repository<span class="ext" aria-hidden="true">↗</span></a>
+              <a href="https://argon-oss.github.io/glyph/">Project page<span class="ext" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/argon-oss/glyph/blob/main/README.md">README<span class="ext" aria-hidden="true">↗</span></a>
+              <a href="https://github.com/argon-oss/glyph/blob/main/AGENTS.md">Architecture<span class="ext" aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="card card-upcoming">
+            <div class="card-top">
+              <h3>More coming</h3>
+              <span class="badge badge-muted">Upcoming</span>
+            </div>
+            <p class="card-lead">Agent CLIs &amp; terminal tools — built on glyph.</p>
+            <p class="card-body">We are working toward agent CLIs and other terminal tools on top of the same engine. No names or dates announced yet; new repositories will appear at <a href="https://github.com/argon-oss">github.com/argon-oss</a>.</p>
+            <p class="card-foot">Follow the org to see them land.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="glyph" class="section" aria-labelledby="glyph-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">02 / Architecture</p>
+          <h2 id="glyph-title">Inside glyph</h2>
+          <p class="section-intro">A terminal engine is a pipeline: bytes become actions, actions become measured and laid-out cells, cells become an ANSI frame. Each layer has a clear boundary and an explicit contract.</p>
+        </div>
+
+        <div class="layers" aria-label="glyph layer order, from termio to session">
+          <div class="layer"><span class="layer-num">01</span><code>termio</code><span class="layer-desc">ANSI/VT parser → semantic actions</span></div>
+          <div class="layer"><span class="layer-num">02</span><code>text</code><span class="layer-desc">graphemes, widths, wrapping, Unicode 18</span></div>
+          <div class="layer"><span class="layer-num">03</span><code>layout</code><span class="layer-desc">flex layout over measured cells</span></div>
+          <div class="layer"><span class="layer-num">04</span><code>dom / renderer</code><span class="layer-desc">tree, React host config, reconciliation</span></div>
+          <div class="layer"><span class="layer-num">05</span><code>screen / frame</code><span class="layer-desc">interned grid, patch diff, ANSI serialization</span></div>
+          <div class="layer"><span class="layer-num">06</span><code>input</code><span class="layer-desc">kitty keyboard, SGR 1006 mouse, paste, responses</span></div>
+          <div class="layer"><span class="layer-num">07</span><code>components / hooks</code><span class="layer-desc">public building blocks</span></div>
+          <div class="layer"><span class="layer-num">08</span><code>session</code><span class="layer-desc">terminal lifecycle and public API</span></div>
+        </div>
+        <p class="layer-note">Each layer depends only on the ones before it. <span>Status: early — layers 01–05 are built and reviewed; <code>input</code> parsers are in progress; <code>components</code>, <code>hooks</code> and the session API are next.</span></p>
+
+        <div class="grid glyph-detail">
+          <article class="card">
+            <h3>One runtime, everything else owned</h3>
+            <p>The dependency graph is deliberately tiny: <code>react</code> and its host-config reconciler <code>react-reconciler</code> (plus transitive <code>scheduler</code>). No <code>chalk</code>, no <code>wrap-ansi</code>, no <code>bidi-js</code>, no Yoga — because terminal behavior is a product decision, not a stack of packages to assemble.</p>
+          </article>
+          <article class="card">
+            <h3>Why not a stack of packages?</h3>
+            <p>Composing unrelated libraries leaves the hard parts — cursor state, wrapping, diff boundaries, input modes, frame timing — split across abstractions that do not agree with each other. Owning the loop end to end lets us make those invariants explicit and test them against real terminal behavior.</p>
+          </article>
+          <article class="card">
+            <h3>Reproducible supply chain</h3>
+            <p>Exact-pinned, registry-only, integrity-hashed, install-script-free dependencies, checked by <code>npm run audit:deps</code>. All Argon OSS projects are licensed under <a href="./LICENSE">Apache-2.0</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="principles" class="section" aria-labelledby="principles-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">03 / Principles</p>
+          <h2 id="principles-title">How we build</h2>
+          <p class="section-intro">Six commitments that keep the codebase small, legible and predictable.</p>
+        </div>
+        <div class="grid principles">
+          <article class="card principle">
+            <h3>Independent</h3>
+            <p>Own the whole terminal loop — parser, text, layout, screen, frame and input — instead of delegating the hard parts to a pile of packages.</p>
+          </article>
+          <article class="card principle">
+            <h3>One runtime</h3>
+            <p>React is the runtime: <code>react</code> + <code>react-reconciler</code> only. Zero extra runtime dependencies beyond the React peers.</p>
+          </article>
+          <article class="card principle">
+            <h3>Clean-room</h3>
+            <p>No copying. Behavior is named as invariants and proven by tests against terminal semantics, not inherited from someone else's implementation.</p>
+          </article>
+          <article class="card principle">
+            <h3>Apache-2.0</h3>
+            <p>Permissive licensing with an explicit patent grant across every Argon OSS project, so the tools can be used anywhere.</p>
+          </article>
+          <article class="card principle">
+            <h3>Reproducible</h3>
+            <p>Exact-pinned, integrity-hashed, install-script-free dependencies audited with <code>npm run audit:deps</code>.</p>
+          </article>
+          <article class="card principle">
+            <h3>Synchronous by design</h3>
+            <p>A frame is committed in the tick it is produced. Suspense and transitions are admitted synchronously so the terminal never shows a half-built state.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-involved" class="section" aria-labelledby="involved-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-kicker">04 / Get involved</p>
+          <h2 id="involved-title">Get involved</h2>
+          <p class="section-intro">The work is public. Read the architecture, file an issue, or join a discussion.</p>
+        </div>
+        <div class="link-list">
+          <a href="https://github.com/argon-oss">GitHub organization<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/argon-oss/glyph">glyph repository<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/argon-oss/glyph/issues">Issues<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/argon-oss/glyph/discussions">Discussions<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="https://github.com/argon-oss/glyph/blob/main/docs/decisions.md">Design decisions<span class="ext" aria-hidden="true">↗</span></a>
+          <a href="./LICENSE">Apache-2.0 license</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Argon OSS · <a href="./LICENSE">Licensed under Apache-2.0</a></p>
+      <p class="footer-links">
+        <a href="https://github.com/argon-oss">GitHub<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://github.com/argon-oss/argon-oss.github.io">Site source<span class="ext" aria-hidden="true">↗</span></a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
