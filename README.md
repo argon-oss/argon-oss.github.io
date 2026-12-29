@@ -1,7 +1,8 @@
 # Argon OSS website
 
 Static site for https://argon-oss.github.io/ — the organization homepage for
-Argon OSS, "Open-source tools for terminal interfaces", home of glyph.
+Argon OSS, "Open-source tools for terminal interfaces": the public projects
+(glyph and garnet), the shared terminal stack, and how the organization builds.
 
 ## Deployment
 
@@ -23,7 +24,7 @@ Then open http://localhost:8000/.
 
 - `index.html` — organization landing page
 - `404.html` — GitHub Pages custom 404
-- `assets/styles.css`, `assets/app.js` — styles and optional install-command copy button
+- `assets/styles.css` — styles
 - `LICENSE` — Apache License 2.0
 
 All content is licensed under Apache-2.0; see [LICENSE](./LICENSE).
