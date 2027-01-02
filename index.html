@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Argon OSS — Open-source tools for terminal interfaces</title>
-<meta name="description" content="Argon OSS builds the terminal stack bottom-up — engine, text, layout, screen, input — and the agent tools on top of it. Public projects: glyph and garnet.">
+<meta name="description" content="Argon OSS builds the terminal stack bottom-up — engine, text, layout, screen, input — and the agent tools on top of it. Public projects: glyph, garnet and spinel; nephrite in development.">
 <meta name="theme-color" content="#0e1116">
 <link rel="icon" href="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v3/favicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v3/favicon/favicon-32.png">
@@ -68,7 +68,8 @@
 <pre><span class="t-dim">$</span> ls argon-oss/
 <span class="t-cyan">glyph/</span>      <span class="t-text">terminal UI engine</span>    <span class="t-dim">pre-release</span>
 <span class="t-cyan">garnet/</span>    <span class="t-text">workflow router</span>        <span class="t-dim">MVP in progress</span>
-<span class="t-text">nephrite/</span>  <span class="t-text">agent CLI on glyph</span>     <span class="t-dim">planned</span>
+<span class="t-cyan">spinel/</span>    <span class="t-text">contract linter</span>        <span class="t-dim">public · MVP</span>
+<span class="t-text">nephrite/</span>  <span class="t-text">agent CLI on glyph</span>     <span class="t-dim">in development</span>
 <span class="t-text">hq/</span>        <span class="t-text">internal task store</span>   <span class="t-dim">private</span></pre>
         </div>
         <p class="terminal-caption">illustrative — see <a href="#projects">Projects</a> for status and links.</p>
@@ -81,7 +82,7 @@
       <div class="section-head">
         <p class="eyebrow">01 / Projects</p>
         <h2 id="projects-title">Projects</h2>
-        <p>Public projects come first: <code>glyph</code> and <code>garnet</code> are developed in the open. Planned and private repositories are listed below for completeness.</p>
+        <p>Public projects come first: <code>glyph</code>, <code>garnet</code> and <code>spinel</code> are developed in the open. <code>nephrite</code> is public and in development. Private repositories are listed below for completeness.</p>
       </div>
       <div class="project-grid">
         <article class="card project-card">
@@ -111,32 +112,36 @@
         </article>
 
         <article class="card project-card">
-          <span class="card-num">03 / CLI</span>
-          <h3>nephrite</h3>
-          <p class="project-pitch">Planned agent CLI built on glyph.</p>
-          <p>Interactive coding agent on top of the terminal engine; calls <code>garnet</code> through its machine-readable <code>--json</code> contract.</p>
-          <p class="card-status card-status-planned">Planned</p>
-          <div class="tag-row"><span class="tag">planned</span><span class="tag">glyph + garnet</span></div>
-          <div class="card-links"><span class="subtle">Not yet published</span></div>
+          <span class="card-num">03 / LINTER</span>
+          <h3>spinel</h3>
+          <p class="project-pitch">Dependency-free contract linter.</p>
+          <p>A small linter for JavaScript and TypeScript with zero dependencies — Node standard library only and a hand-written lexer. 20 rules cover type escapes, module state, markers, file naming, layer boundaries and platform confinement; CLI <code>spinel</code>/<code>spn</code> with <code>--json</code>, <code>--stdin</code>, <code>--list-rules</code>, <code>--init</code> and inline suppressions.</p>
+          <p class="card-status">Public · MVP — 45 <code>node:test</code> tests, self-lints clean (15 files), Apache-2.0 and Node &gt;= 18. Verified to report 0 problems on glyph's 182-file <code>src</code>+<code>test</code> tree with a glyph config.</p>
+          <div class="tag-row"><span class="tag">public</span><span class="tag">zero deps</span><span class="tag">lint</span></div>
+          <div class="card-links">
+            <a href="https://github.com/argon-oss/spinel">Repository</a>
+          </div>
         </article>
 
         <article class="card project-card">
-          <span class="card-num">04 / INTERNAL</span>
+          <span class="card-num">04 / CLI</span>
+          <h3>nephrite</h3>
+          <p class="project-pitch">Agent CLI built on glyph.</p>
+          <p>An interactive coding agent built on the terminal engine. The public repository is a clean-room Node port in progress; not usable yet.</p>
+          <p class="card-status">In development — pre-release, no npm package or release.</p>
+          <div class="tag-row"><span class="tag">public</span><span class="tag">in development</span><span class="tag">glyph</span></div>
+          <div class="card-links">
+            <a href="https://github.com/argon-oss/nephrite">Repository</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <span class="card-num">05 / INTERNAL</span>
           <h3>hq</h3>
           <p class="project-pitch">Private internal task store.</p>
           <p>JSON data only — tasks, ideas, routing policy and project gates — operated by <code>garnet</code>. Holds no code or executable logic.</p>
           <p class="card-status card-status-planned">Private · in use</p>
           <div class="tag-row"><span class="tag">private</span><span class="tag">JSON data</span></div>
-          <div class="card-links"><span class="subtle">Internal — no public link</span></div>
-        </article>
-
-        <article class="card project-card">
-          <span class="card-num">05 / GATE</span>
-          <h3>spinel</h3>
-          <p class="project-pitch">Dependency-free contract linter.</p>
-          <p>Standalone linter seed intended to become a future <code>garnet</code> gate.</p>
-          <p class="card-status card-status-planned">Private placeholder</p>
-          <div class="tag-row"><span class="tag">private</span><span class="tag">future gate</span></div>
           <div class="card-links"><span class="subtle">Internal — no public link</span></div>
         </article>
 
@@ -184,8 +189,8 @@
         <aside class="aside-card">
           <h3>What we own</h3>
           <p>Parser, text (grapheme width, wrapping, UAX #9 bidi), flex layout, cell grid and input — written in-repo under one set of invariants, with golden tests for terminal behavior.</p>
-          <p>On top of that foundation sit <code>garnet</code> for agent workflow and <code>nephrite</code> for the planned agent CLI.</p>
-          <p>One runtime per tool: <code>react</code> + <code>react-reconciler</code> for <code>glyph</code>; the Go standard library for <code>garnet</code>.</p>
+          <p>On top of that foundation sit <code>garnet</code> for agent workflow, <code>spinel</code> for contract linting and <code>nephrite</code>, the agent CLI in development.</p>
+          <p>One runtime per tool: <code>react</code> + <code>react-reconciler</code> for <code>glyph</code>; the Go standard library for <code>garnet</code>; the Node standard library for <code>spinel</code>.</p>
           <a class="more" href="https://argon-oss.github.io/glyph/architecture.html">Full glyph architecture →</a>
         </aside>
       </div>
@@ -208,12 +213,12 @@
         <article class="card">
           <span class="card-num">02 / CLEAN-ROOM</span>
           <h3>Clean-room</h3>
-          <p>Invariants and tests, not copied code. Behavior is specified against terminal semantics and proven by tests.</p>
+          <p>Invariants and tests, not copied code. Behavior is specified against terminal semantics and proven by tests; <code>nephrite</code> is a clean-room Node port with a fresh history.</p>
         </article>
         <article class="card">
           <span class="card-num">03 / DEPENDENCIES</span>
           <h3>Small dependency graphs</h3>
-          <p><code>glyph</code>: React peers only (<code>react</code>, <code>react-reconciler</code>). <code>garnet</code>: Go standard library only.</p>
+          <p><code>glyph</code>: React peers only (<code>react</code>, <code>react-reconciler</code>). <code>garnet</code>: Go standard library only. <code>spinel</code>: Node standard library only, with its own lexer.</p>
         </article>
         <article class="card">
           <span class="card-num">04 / REVIEW</span>
@@ -247,6 +252,8 @@
         <a href="https://github.com/argon-oss/.github"><span>Organization profile</span><span class="link-hint">.github</span></a>
         <a href="https://github.com/argon-oss/glyph"><span>glyph repository</span><span class="link-hint">engine</span></a>
         <a href="https://github.com/argon-oss/garnet"><span>garnet repository</span><span class="link-hint">router</span></a>
+        <a href="https://github.com/argon-oss/spinel"><span>spinel repository</span><span class="link-hint">contract linter</span></a>
+        <a href="https://github.com/argon-oss/nephrite"><span>nephrite repository</span><span class="link-hint">agent CLI in development</span></a>
         <a href="./LICENSE"><span>Apache-2.0 license</span><span class="link-hint">LICENSE</span></a>
       </div>
     </div>

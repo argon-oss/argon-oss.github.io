@@ -2,11 +2,13 @@
 
 Static site for https://argon-oss.github.io/ — the organization homepage for
 Argon OSS, "Open-source tools for terminal interfaces": the public projects
-(glyph and garnet), the shared terminal stack, and how the organization builds.
+(glyph, garnet and spinel), the in-development nephrite agent CLI, the shared
+terminal stack, and how the organization builds.
 
-The project sources live in the `argon-oss/glyph` and `argon-oss/garnet`
-repositories; their published site pages live here, so this is the single static
-site repository and the single GitHub Pages deployment.
+The project sources live in the `argon-oss/glyph`, `argon-oss/garnet`,
+`argon-oss/spinel` and `argon-oss/nephrite` repositories; the published site
+pages for glyph and garnet live here, so this is the single static site
+repository and the single GitHub Pages deployment.
 
 ## Deployment
 
