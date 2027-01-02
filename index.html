@@ -66,7 +66,7 @@
         <div class="terminal" role="img" aria-label="Illustrative listing of Argon OSS repositories with a one-line status for each">
           <div class="terminal-bar"><span>argon-oss — repository listing</span></div>
 <pre><span class="t-dim">$</span> ls argon-oss/
-<span class="t-cyan">glyph/</span>      <span class="t-text">terminal UI engine</span>    <span class="t-dim">in progress</span>
+<span class="t-cyan">glyph/</span>      <span class="t-text">terminal UI engine</span>    <span class="t-dim">pre-release</span>
 <span class="t-cyan">garnet/</span>    <span class="t-text">workflow router</span>        <span class="t-dim">MVP in progress</span>
 <span class="t-text">nephrite/</span>  <span class="t-text">agent CLI on glyph</span>     <span class="t-dim">planned</span>
 <span class="t-text">hq/</span>        <span class="t-text">internal task store</span>   <span class="t-dim">private</span></pre>
@@ -89,7 +89,7 @@
           <h3>glyph</h3>
           <p class="project-pitch">Terminal UI engine for React.</p>
           <p>Own ANSI/VT parser, grapheme-aware text engine with full UAX #9 bidi, flex layout, cell-grid screen, DOM → screen paint, patch diffing and input decoding.</p>
-          <p class="card-status">In progress / pre-release — engine layers built and tested; components, hooks and session next. No public API yet.</p>
+          <p class="card-status">In progress / pre-release — every layer built and reviewed (components, hooks and session closed); public API exported from <code>src/index.ts</code> (<code>render</code>, <code>createRoot</code>, components, hooks), 968 tests and two runnable demos (<code>npm run demo</code>, <code>npm run demo:agent</code>). Not published to npm yet.</p>
           <div class="tag-row"><span class="tag">TypeScript</span><span class="tag">React</span></div>
           <div class="card-links">
             <a href="https://github.com/argon-oss/glyph">Repository</a>
@@ -178,7 +178,7 @@
           <li><code>dom/renderer</code><span>Typed element tree with dirty propagation, driven by React's host config.</span></li>
           <li><code>screen/frame</code><span>Interned cell grid, patch diffs, DOM-to-screen paint and ANSI serialization.</span></li>
           <li><code>input</code><span>Key, mouse and paste decoding plus dispatcher, focus, hit-test and selection.</span></li>
-          <li><code>components/hooks</code><span>React-facing API; next slice after the input dispatcher.</span></li>
+          <li><code>components/hooks</code><span>React-facing API, built and reviewed.</span></li>
           <li><code>session</code><span>The single stateful boundary: streams, lifecycle and error handling.</span></li>
         </ul>
         <aside class="aside-card">
