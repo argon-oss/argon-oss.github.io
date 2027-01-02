@@ -12,12 +12,7 @@ FAVICON_16='https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v3/favicon/favicon-1
 APPLE_TOUCH='https://cdn.jsdelivr.net/gh/argon-oss/argon-cdn@v3/favicon/apple-touch-icon.png'
 PINNED_LINK="<link rel=\"stylesheet\" href=\"$STYLESHEET\">"
 
-if [ -d site ]; then
-  SITE_DIR=site
-else
-  SITE_DIR=.
-fi
-
+# The repository root is the site: org pages at /, glyph at /glyph/, garnet at /garnet/.
 violations=0
 pages=0
 
@@ -26,13 +21,13 @@ report() {
   violations=$((violations + 1))
 }
 
-css_files=$(find "$SITE_DIR" -type f -name '*.css' | sort)
+css_files=$(find . -path './.git' -prune -o -type f -name '*.css' -print | sort)
 if [ -n "$css_files" ]; then
-  report "local CSS file(s) in $SITE_DIR:"
+  report 'local CSS file(s):'
   printf '%s\n' "$css_files" >&2
 fi
 
-html_files=$(find "$SITE_DIR" -type f -name '*.html' | sort)
+html_files=$(find . -path './.git' -prune -o -type f -name '*.html' -print | sort)
 while IFS= read -r page; do
   [ -n "$page" ] || continue
   pages=$((pages + 1))
@@ -62,7 +57,7 @@ $html_files
 EOF
 
 if [ "$pages" -eq 0 ]; then
-  report "no HTML pages found in $SITE_DIR"
+  report 'no HTML pages found under the repository root'
 fi
 
 if [ "$violations" -ne 0 ]; then
